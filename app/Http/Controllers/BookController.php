@@ -12,17 +12,18 @@ class BookController extends Controller
         return view('books.index', ['books' => $books]);
     }
 
-    public function create() {
+    public function update() {
         return view('books.create');
     }
 
     public function store(Request $request) {
         $book = Book::create([
+            'title' => $request['title'],
             'author' => $request['author'],
             'released_at' => $request['released_at'],
         ]);
 
-        return redirect('/books/' . $book->id);
+        return redirect('/books/create' . $book->id);
     }
 
     public function show($id) {
